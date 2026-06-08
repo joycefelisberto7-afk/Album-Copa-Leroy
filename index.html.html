@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Álbum Oficial - Copa Leroy Merlin 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;750;900&family=Oswald:wght@400;700;850;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brazil: { green: '#009B3A', yellow: '#FEC20C', blue: '#002776', gold: '#FFD700', lightBlue: '#005BC4' },
+                        leroy: { DEFAULT: '#008B45', dark: '#005E2E' }
+                    },
+                    fontFamily: { sport: ['Oswald', 'sans-serif'], body: ['Montserrat', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white !important; padding: 0 !important; color: #000 !important; }
+            .page-break { page-break-after: always; border: none !important; box-shadow: none !important; margin: 0 auto 40px auto !important; padding: 0 !important; }
+            .sticker-slot { border: 2px dashed #999 !important; background: #fff !important; }
+            .print-container { width: 210mm; min-height: 297mm; padding: 12mm 10mm !important; margin: 0 auto !important; background: white !important; box-shadow: none !important; }
+            .album-cover-print { min-height: 297mm; display: flex !important; flex-direction: column; justify-content: space-between; }
+        }
+
+        .kv-bg {
+            background-color: #002776;
+            background-image: 
+                radial-gradient(rgba(254, 194, 12, 0.2) 15%, transparent 16%),
+                radial-gradient(rgba(255, 255, 255, 0.15) 15%, transparent 16%);
+            background-size: 24px 24px;
+            background-position: 0 0, 12px 12px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Proporções Exatas 220x300 (Proporção 1:1.363) */
+        .sticker-card {
+            width: 220px;
+            height: 300px;
+            border-radius: 16px;
+            position: relative;
+            overflow: hidden;
+            border: 4px solid #FEC20C;
+            background: linear-gradient(135deg, #009B3A 0%, #FEC20C 50%, #002776 100%);
+        }
+
+        /* Slots com proporção áurea exata combinando com o card 220x300 */
+        .slot-regular {
+            width: 140px;
+            height: 191px;
+        }
+        .slot-small {
+            width: 115px;
+            height: 157px;
+        }
+
+        .text-stroke {
+            text-shadow: -2px -2px 0 #002776, 2px -2px 0 #002776, -2px 2px 0 #002776, 2px 2px 0 #002776;
+        }
+
+        .text-stroke-sm {
+            text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
+        }
+
+        .text-stroke-white {
+            text-shadow: -3px -3px 0 #fff, 3px -3px 0 #fff, -3px 3px 0 #fff, 3px 3px 0 #fff;
+        }
+
+        .hologram::after {
+            content: ''; position: absolute; top: -100%; left: -100%; width: 300%; height: 300%;
+            background: linear-gradient(135deg, transparent 45%, rgba(255,255,255,0.35) 50%, transparent 55%);
+            transform: rotate(-25deg); pointer-events: none;
+        }
+
+        .sticker-slot {
+            transition: all 0.2s ease-in-out;
+        }
+        .sticker-slot:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Formas de rasgo angular estilo KV original */
+        .rip-shape-green {
+            clip-path: polygon(0% 18%, 100% 0%, 96% 82%, 4% 100%);
+        }
+        .rip-shape-yellow {
+            clip-path: polygon(2% 0%, 98% 10%, 100% 88%, 0% 95%);
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-white font-body pb-12">
+
+    <header class="no-print bg-slate-900 border-b-4 border-brazil-yellow p-4 sticky top-0 z-50 shadow-xl">
+        <div class="max-w-7xl mx-auto flex flex-col lg:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 bg-leroy flex items-center justify-center rounded-xl border-2 border-white shadow-md">
+                   <span class="font-black text-white text-sm">LM</span>
+                </div>
+                <div>
+                    <h1 class="font-sport text-2xl md:text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-brazil-yellow to-white uppercase leading-none">Copa Leroy Merlin 2026</h1>
+                    <p class="text-[10px] text-brazil-yellow font-bold uppercase tracking-widest mt-1">Álbum de Figurinhas • Rio Barra</p>
+                </div>
+            </div>
+            
+            <!-- Banner do Modo Leitura -->
+            <div id="readOnlyBanner" class="hidden bg-emerald-950/60 border border-emerald-500/50 text-emerald-300 font-bold px-4 py-2 rounded-xl text-xs flex items-center gap-2">
+                <i class="fa-solid fa-eye"></i> MODO LEITURA ATIVO (Modificações Desabilitadas)
+            </div>
+
+            <!-- Botões Administrativos -->
+            <div class="flex flex-wrap gap-2 items-center">
+                <button onclick="window.print()" class="bg-brazil-blue hover:bg-blue-800 text-white px-4 py-2.5 rounded-xl font-bold text-xs uppercase flex items-center gap-2 shadow-lg transition-all">
+                    <i class="fa-solid fa-file-pdf"></i> Imprimir (PDF)
+                </button>
+                <button id="btnShareLink" onclick="copyShareLink()" class="bg-amber-500 hover:bg-amber-600 text-slate-950 px-4 py-2.5 rounded-xl font-black text-xs uppercase flex items-center gap-2 shadow-lg transition-all" title="Copia link que bloqueia edições">
+                    <i class="fa-solid fa-share-nodes"></i> Link de Leitura
+                </button>
+                <button id="btnExport" onclick="exportBackup()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-2.5 rounded-xl font-bold text-xs uppercase flex items-center gap-1.5 shadow-md transition-all">
+                    <i class="fa-solid fa-file-export"></i> Exportar
+                </button>
+                <button id="btnImport" onclick="triggerImport()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-2.5 rounded-xl font-bold text-xs uppercase flex items-center gap-1.5 shadow-md transition-all">
+                    <i class="fa-solid fa-file-import"></i> Importar
+                </button>
+                <input type="file" id="importFileInput" accept=".json" class="hidden" onchange="importBackup(event)">
+                <button id="btnConvocar" onclick="openCreator()" class="bg-brazil-green hover:bg-green-700 text-white px-4 py-2.5 rounded-xl font-bold text-xs uppercase flex items-center gap-2 shadow-lg transition-all">
+                    <i class="fa-solid fa-plus"></i> Convocar
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="no-print max-w-7xl mx-auto mt-6 px-4">
+        <div class="bg-gradient-to-r from-brazil-blue to-slate-900 border border-slate-800 p-6 rounded-2xl flex flex-col md:flex-row justify-between items-center gap-4">
+            <div>
+                <h2 class="text-lg font-bold text-brazil-yellow">Painel de Escalamento</h2>
+                <p id="subHelpText" class="text-xs text-slate-300">Selecione uma vaga no álbum ou abra o gerador para criar novas figurinhas oficiais.</p>
+            </div>
+            <div class="flex gap-4 items-center">
+                <div class="text-center bg-slate-950/50 px-4 py-2 rounded-xl border border-slate-800">
+                    <span class="text-[10px] text-slate-400 block font-bold">VAGAS PREENCHIDAS</span>
+                    <span id="pastedCount" class="font-sport font-black text-xl text-brazil-green">0/183</span>
+                </div>
+                <button id="btnResetAll" onclick="triggerResetModal()" class="text-xs font-bold text-rose-400 hover:text-rose-300 bg-rose-950/30 px-3 py-2 rounded-xl border border-rose-900/50 transition-colors">
+                    Resetar Álbum
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE CONFIRMAÇÃO DE RESET -->
+    <div id="confirmModal" class="no-print hidden fixed inset-0 z-[100] bg-black/80 flex items-center justify-center p-4">
+        <div class="bg-slate-900 border-2 border-rose-500 rounded-3xl p-6 max-w-md w-full text-center space-y-4">
+            <div class="w-16 h-16 bg-rose-950/10 text-rose-500 rounded-full flex items-center justify-center text-3xl mx-auto border border-rose-500">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <h3 class="font-sport font-black text-2xl text-rose-400 uppercase">Atenção, Técnico!</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">Você tem certeza que deseja apagar TODAS as figurinhas cadastradas e recomeçar do zero? Essa ação não poderá ser desfeita.</p>
+            <div class="flex gap-3 pt-2">
+                <button onclick="closeResetModal()" class="flex-1 bg-slate-800 hover:bg-slate-700 text-white font-bold py-2 rounded-xl text-xs uppercase tracking-wide">Cancelar</button>
+                <button onclick="confirmResetAll()" class="flex-1 bg-rose-600 hover:bg-rose-700 text-white font-black py-2 rounded-xl text-xs uppercase tracking-wide">Limpar Tudo</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST DE NOTIFICAÇÕES PERSONALIZADO -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-slate-900 border border-brazil-yellow text-white px-4 py-3 rounded-xl shadow-2xl transition-all transform translate-y-20 opacity-0 z-[100] flex items-center gap-2">
+        <i class="fa-solid fa-circle-info text-brazil-yellow"></i>
+        <span id="toast-message" class="text-xs font-bold"></span>
+    </div>
+
+    <main id="tab-creator" class="no-print hidden fixed inset-0 z-[60] bg-slate-950/95 overflow-y-auto p-4 md:p-8 flex items-center justify-center">
+        <div class="w-full max-w-4xl bg-slate-900 border-2 border-slate-700 rounded-3xl p-6 shadow-2xl my-auto">
+            <div class="flex justify-between items-center mb-6 border-b border-slate-800 pb-4">
+                <div>
+                    <h2 class="text-2xl font-black font-sport text-brazil-yellow flex items-center gap-2">
+                        <i class="fa-solid fa-address-card"></i> ESCALAR COLABORADOR
+                    </h2>
+                    <p class="text-xs text-slate-400">Monte o card oficial com foto grande e fundo do Brasil</p>
+                </div>
+                <button onclick="closeCreator()" class="text-slate-400 hover:text-white bg-slate-800 hover:bg-slate-750 p-2 rounded-xl transition-all"><i class="fa-solid fa-xmark text-xl"></i></button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- FORMULÁRIO SIMPLIFICADO -->
+                <div class="space-y-4">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="text-xs font-bold text-slate-400 block mb-1">Seção da Loja</label>
+                            <select id="inputSection" class="w-full bg-slate-800 border border-slate-700 rounded-xl p-2.5 text-white font-bold text-sm focus:border-brazil-green focus:outline-none" onchange="updateSlotOptions()"></select>
+                        </div>
+                        <div>
+                            <label class="text-xs font-bold text-slate-400 block mb-1">Posição / Vaga</label>
+                            <select id="inputSlotType" class="w-full bg-slate-800 border border-slate-700 rounded-xl p-2.5 text-white font-bold text-sm focus:border-brazil-green focus:outline-none">
+                                <!-- Opções injetadas dinamicamente via JS com base na seção -->
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="text-xs font-bold text-slate-400 block mb-1">Nome de Guerra</label>
+                        <input type="text" id="inputName" value="NOME DO CRAQUE" class="w-full bg-slate-800 border border-slate-700 rounded-xl p-2.5 text-white font-bold uppercase focus:border-brazil-green focus:outline-none text-sm">
+                    </div>
+
+                    <div>
+                        <label class="text-xs font-bold text-slate-400 block mb-1">Foto do Colaborador</label>
+                        <div class="flex items-center gap-3 bg-slate-800 border border-slate-700 rounded-xl p-2">
+                            <input type="file" id="inputPhoto" accept="image/*" class="text-xs text-slate-400 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-brazil-blue file:text-white hover:file:bg-blue-800 cursor-pointer w-full">
+                        </div>
+                    </div>
+
+                    <!-- CONTROLES FINOS -->
+                    <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 space-y-2">
+                        <span class="text-[10px] font-black text-brazil-yellow block uppercase">Ajuste de Enquadramento</span>
+                        <div class="grid grid-cols-3 gap-2">
+                            <div><label class="text-[9px] text-slate-400 block">Zoom</label><input type="range" id="zoom" min="0.5" max="3" step="0.1" value="1" class="w-full accent-brazil-yellow"></div>
+                            <div><label class="text-[9px] text-slate-400 block">Pos X</label><input type="range" id="posX" min="-150" max="150" value="0" class="w-full accent-brazil-yellow"></div>
+                            <div><label class="text-[9px] text-slate-400 block">Pos Y</label><input type="range" id="posY" min="-150" max="150" value="0" class="w-full accent-brazil-yellow"></div>
+                        </div>
+                    </div>
+
+                    <button onclick="pasteToAlbum()" class="w-full bg-gradient-to-r from-brazil-green to-emerald-700 hover:from-brazil-yellow hover:to-amber-500 hover:text-slate-950 text-white py-3.5 rounded-xl font-black uppercase text-sm border-b-4 border-green-900 hover:border-amber-700 shadow-lg transition-all">
+                        <i class="fa-solid fa-paste"></i> Colar no Álbum
+                    </button>
+                </div>
+
+                <!-- PREVIEW DA FIGURINHA MODIFICADA (Sem sombras para evitar o bug de moldura dupla do html2canvas) -->
+                <div class="flex flex-col items-center justify-center bg-slate-950 rounded-2xl p-4 border border-slate-800">
+                    <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3">Prévia da Figurinha</span>
+                    
+                    <!-- Wrapper com efeito visual (html2canvas vai ignorar essa div e capturar apenas a de dentro) -->
+                    <div class="hover:scale-105 transition-transform duration-300 filter drop-shadow-[0_15px_30px_rgba(0,0,0,0.5)]">
+                        <div id="stickerPreview" class="sticker-card relative">
+                            <!-- Efeito Holográfico -->
+                            <div class="absolute inset-0 hologram z-20"></div>
+                            
+                            <!-- Espaço da Foto Gigante -->
+                            <div class="absolute inset-0 bg-gradient-to-tr from-brazil-blue via-brazil-green to-brazil-yellow overflow-hidden z-0">
+                                <img id="previewImg" src="https://placehold.co/220x300/002776/ffffff?text=FOTO" class="absolute w-full h-full object-cover transition-all">
+                            </div>
+
+                            <!-- Degradê de contraste inferior -->
+                            <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-brazil-blue via-brazil-blue/80 to-transparent z-10 pointer-events-none"></div>
+
+                            <!-- Mini Header de Autenticidade LM / Copa -->
+                            <div class="absolute top-2.5 inset-x-2.5 flex justify-between items-center z-30">
+                                <div class="bg-brazil-yellow text-slate-950 font-black text-[7px] px-1.5 py-0.5 rounded shadow tracking-wider uppercase">COPA 2026</div>
+                                <span class="font-sport font-black text-sm text-white italic text-stroke-sm">LM</span>
+                            </div>
+
+                            <!-- Nome e Seção base -->
+                            <div class="absolute bottom-0 inset-x-0 p-3 text-center z-30">
+                                <div class="bg-gradient-to-r from-brazil-green via-brazil-blue to-emerald-800 border-t-2 border-brazil-yellow py-1.5 px-2 rounded-xl shadow-lg">
+                                    <h3 id="cardName" class="font-sport font-black text-base text-white uppercase text-stroke-sm truncate max-w-full leading-tight">NOME DO CRAQUE</h3>
+                                    <div id="cardSectionName" class="text-brazil-yellow font-bold text-[9px] uppercase tracking-widest mt-0.5 truncate">SEÇÃO LEROY</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <main id="tab-album" class="p-4 max-w-7xl mx-auto mt-6">
+        <div id="albumContainer" class="flex flex-col gap-12">
+            
+            <!-- CAPA GIGANTE E BRASILEIRA -->
+            <div class="print-container page-break album-cover-print kv-bg rounded-[40px] p-12 border-[12px] border-brazil-yellow shadow-2xl relative text-white flex flex-col justify-between items-center min-h-[297mm]">
+                
+                <!-- Cantoneiras de Rasgo Estilo KV Original -->
+                <div class="absolute top-0 right-0 w-80 h-80 bg-gradient-to-bl from-brazil-green to-emerald-600 rip-shape-green opacity-95 pointer-events-none z-0"></div>
+                <div class="absolute bottom-0 left-0 w-96 h-96 bg-gradient-to-tr from-brazil-yellow to-amber-500 rip-shape-yellow opacity-90 pointer-events-none z-0"></div>
+
+                <!-- Logos e Topo da Capa -->
+                <div class="w-full flex justify-between items-start z-10">
+                    <div class="bg-white p-4 rounded-3xl shadow-2xl border-4 border-emerald-600 transform hover:scale-105 transition-transform">
+                        <div class="flex items-center gap-3">
+                            <span class="bg-emerald-600 text-white font-black px-3.5 py-1.5 rounded-xl text-2xl tracking-tighter">LEROY</span>
+                            <span class="text-emerald-700 font-black text-base tracking-widest">MERLIN</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Selo de Produto Oficial -->
+                    <div class="bg-brazil-yellow text-slate-950 font-black px-6 py-3 rounded-2xl text-center shadow-2xl border-4 border-white -rotate-12 transform scale-110">
+                        <span class="block text-[9px] uppercase tracking-widest leading-none">PRODUTO DE</span>
+                        <span class="text-lg font-sport italic tracking-tighter">CONVOCADO LM</span>
+                    </div>
+                </div>
+
+                <!-- Grafismos e Doodles -->
+                <div class="absolute top-[22%] left-[10%] opacity-85 z-10 rotate-12 scale-125">
+                    <i class="fa-solid fa-star text-brazil-yellow text-4xl animate-pulse"></i>
+                </div>
+                <div class="absolute bottom-[20%] right-[10%] opacity-85 z-10 -rotate-12 scale-125">
+                    <i class="fa-solid fa-heart text-red-500 text-4xl"></i>
+                </div>
+
+                <!-- Avião vetorizado -->
+                <div class="absolute top-[35%] right-[15%] opacity-30 pointer-events-none z-0">
+                    <svg class="w-80 h-80 text-white transform rotate-45" fill="currentColor" viewBox="0 0 512 512">
+                        <path d="M448 336v-40L288 192V72a40 40 0 0 0-80 0v120L48 296v40l160-48v112l-48 36v28l76-24 76 24v-28l-48-36V288z"/>
+                    </svg>
+                </div>
+
+                <!-- BOLA DE FUTEBOL REALISTA EM VETOR -->
+                <div class="absolute bottom-[26%] left-[10%] opacity-90 z-10 hover:rotate-45 transition-transform duration-700">
+                    <svg class="w-64 h-64 drop-shadow-[0_25px_45px_rgba(0,0,0,0.75)]" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="50" cy="50" r="48" fill="#FFFFFF" stroke="#000000" stroke-width="2.5"/>
+                        <path d="M50 30 L40 45 L50 60 L60 45 Z" fill="#002776" stroke="#000000" stroke-width="2"/>
+                        <path d="M50 30 L41 12" stroke="#000000" stroke-width="2"/>
+                        <path d="M40 45 L18 45" stroke="#000000" stroke-width="2"/>
+                        <path d="M50 60 L50 82" stroke="#000000" stroke-width="2"/>
+                        <path d="M60 45 L82 45" stroke="#000000" stroke-width="2"/>
+                        <!-- Gomos Laterais -->
+                        <path d="M18 45 L28 32 L41 12" stroke="#000000" stroke-width="2" fill="#FEC20C"/>
+                        <path d="M82 45 L72 32 L59 12" stroke="#000000" stroke-width="2" fill="#009B3A"/>
+                        <path d="M18 45 L32 62 L50 82" stroke="#000000" stroke-width="2" fill="#009B3A"/>
+                        <path d="M82 45 L68 62 L50 82" stroke="#000000" stroke-width="2" fill="#FEC20C"/>
+                    </svg>
+                    <!-- Rastro de vento dourado -->
+                    <div class="absolute -left-16 top-16 w-36 h-8 bg-gradient-to-r from-transparent via-brazil-yellow to-yellow-500 blur-sm transform -rotate-12"></div>
+                </div>
+
+                <!-- Conteúdo Central Dinâmico (Corrigido: MERLIN em azul/branco estilizado) -->
+                <div class="w-full text-center my-auto flex flex-col items-center z-10 gap-8">
+                    
+                    <!-- Elemento Coroa Gigante -->
+                    <div class="text-brazil-yellow text-7xl animate-bounce mb-[-25px]">
+                        <svg class="w-24 h-24 mx-auto" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M2 22h20v-2H2v2zm1-3l3-11 5 4 4-8 4 8 5-4 3 11H3z"/>
+                        </svg>
+                    </div>
+
+                    <!-- Bloco de Título Enorme e Inclinado -->
+                    <div class="relative inline-block rip-shape-yellow bg-gradient-to-r from-brazil-yellow to-amber-500 p-10 border-8 border-white shadow-[0_25px_50px_rgba(0,0,0,0.5)] max-w-2xl transform -rotate-2">
+                        <span class="text-sm uppercase font-black text-brazil-blue tracking-[0.2em] block mb-3">CONVOCADOS RIO BARRA</span>
+                        <h1 class="font-sport font-black text-6xl md:text-7xl text-brazil-blue text-stroke-white leading-none uppercase tracking-tighter">
+                            COPA LEROY<br><span class="text-brazil-blue text-stroke-white">MERLIN</span>
+                        </h1>
+                        <div class="mt-6 inline-block bg-brazil-blue text-white font-black px-10 py-3 rounded-2xl text-4xl shadow-2xl rotate-3 border-4 border-white">
+                            2026
+                        </div>
+                    </div>
+
+                    <p class="text-lg md:text-xl font-bold uppercase tracking-widest text-white mt-4 max-w-xl text-center">
+                        <span class="bg-emerald-600/90 px-4 py-2 rounded-xl border border-emerald-400">CONSTRUINDO NOSSA MAIOR SELEÇÃO!</span>
+                    </p>
+                </div>
+
+                <!-- Base da Capa (Fotos e Selos) -->
+                <div class="w-full z-10 flex flex-col md:flex-row justify-between items-center gap-6 border-t-4 border-white/35 pt-6 bg-slate-950/40 p-4 rounded-2xl backdrop-blur-sm">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-brazil-yellow flex items-center justify-center text-slate-950 text-xl font-bold">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <div class="text-left">
+                            <span class="text-sm font-black block leading-none text-brazil-yellow">LOJA RIO BARRA</span>
+                            <span class="text-[10px] text-slate-200">Álbum de Fotos de Todos os Setores</span>
+                        </div>
+                    </div>
+
+                    <!-- Ícones das Seções Representando o Mix da Loja -->
+                    <div class="flex gap-4 text-white text-2xl">
+                        <i class="fa-solid fa-hammer" title="Ferramentas"></i>
+                        <i class="fa-solid fa-lightbulb" title="Iluminação"></i>
+                        <i class="fa-solid fa-faucet-drip" title="Sanitários"></i>
+                        <i class="fa-solid fa-leaf" title="Jardim"></i>
+                        <i class="fa-solid fa-couch" title="Decoração"></i>
+                    </div>
+
+                    <div class="text-right text-xs text-slate-300 font-bold">
+                        Edição de Colecionador 2026
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- SEÇÕES SERÃO GERADAS AQUI DINAMICAMENTE VIA JS -->
+        </div>
+    </main>
+
+    <script>
+        // Lista completa de Seções de Loja mais B2B, Serviços, Pro, Comissão e Gestão
+        const SECTIONS = [
+            "Comissão Técnica", "Gestão", "Materiais", "Carpintaria e Madeira", "Eletricidade", "Ferramentas", 
+            "Pisos Laminados e Vinílicos", "Cerâmica", "Sanitário", "Encanamento", 
+            "Jardim", "Ferragens", "Pintura", "Decoração", "Iluminação", 
+            "Organização", "Cozinhas", "B2B", "Serviços", "Pro"
+        ];
+
+        // Mapeamento de marcas d'água temáticas por página para enriquecer o fundo de cada folha do álbum
+        const WATERMARKS = {
+            "Comissão Técnica": ["fa-trophy", "fa-ranking-star", "fa-crown", "fa-star"],
+            "Gestão": ["fa-briefcase", "fa-clipboard-list", "fa-chart-line"],
+            "Materiais": ["fa-trowel-bricks", "fa-truck-ramp-box", "fa-helmet-safety"],
+            "Carpintaria e Madeira": ["fa-tree", "fa-ruler", "fa-screwdriver"],
+            "Eletricidade": ["fa-bolt", "fa-lightbulb", "fa-plug-circle-bolt"],
+            "Ferramentas": ["fa-hammer", "fa-wrench", "fa-screwdriver"],
+            "Pisos Laminados e Vinílicos": ["fa-table-cells-large", "fa-ruler-combined"],
+            "Cerâmica": ["fa-border-all", "fa-trowel"],
+            "Sanitário": ["fa-faucet-drip", "fa-bath", "fa-soap"],
+            "Encanamento": ["fa-wrench", "fa-faucet", "fa-faucet-drip"],
+            "Jardim": ["fa-leaf", "fa-seedling", "fa-wheat-awn"],
+            "Ferragens": ["fa-key", "fa-lock", "fa-toolbox"],
+            "Pintura": ["fa-paint-roller", "fa-brush", "fa-bucket"],
+            "Decoração": ["fa-couch", "fa-house-chimney-window"],
+            "Iluminação": ["fa-lightbulb", "fa-wand-magic-sparkles", "fa-sun"],
+            "Organização": ["fa-box-open", "fa-boxes-packing", "fa-layer-group"],
+            "Cozinhas": ["fa-kitchen-set", "fa-chef-hat"],
+            "B2B": ["fa-handshake", "fa-briefcase", "fa-user-tie"],
+            "Serviços": ["fa-gears", "fa-screwdriver-wrench", "fa-hammer"],
+            "Pro": ["fa-medal", "fa-award", "fa-shield-halved"]
+        };
+
+        // Carregar Modo Leitura via URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const isReadOnly = urlParams.get('mode') === 'view';
+
+        let savedStickers = JSON.parse(localStorage.getItem('leroyStickers2026') || '{}');
+
+        function init() {
+            // Se for modo leitura, ocultar painéis de modificação
+            if (isReadOnly) {
+                document.getElementById('readOnlyBanner').classList.remove('hidden');
+                document.getElementById('btnResetAll').classList.add('hidden');
+                document.getElementById('btnConvocar').classList.add('hidden');
+                document.getElementById('btnExport').classList.add('hidden');
+                document.getElementById('btnImport').classList.add('hidden');
+                document.getElementById('subHelpText').innerText = "Explore a escalação oficial da loja e navegue pelas seções! (Edição bloqueada)";
+            }
+
+            const select = document.getElementById('inputSection');
+            const container = document.getElementById('albumContainer');
+            
+            // Preserva apenas a Capa e reconstrói as seções subsequentes
+            const pages = container.querySelectorAll('.page-break');
+            pages.forEach((page, index) => {
+                if (index > 0) page.remove();
+            });
+
+            select.innerHTML = '';
+
+            SECTIONS.forEach((name, index) => {
+                // Popula o seletor principal
+                const opt = document.createElement('option');
+                opt.value = index;
+                opt.textContent = name;
+                select.appendChild(opt);
+
+                // Cria a folha da seção
+                const sectionDiv = document.createElement('div');
+                sectionDiv.className = "print-container page-break bg-white rounded-3xl p-8 border-4 border-brazil-green shadow-xl text-slate-900 relative overflow-hidden";
+                
+                // Geração das Marcas d'água no fundo de cada página para visual premium
+                const activeWatermarks = WATERMARKS[name] || ["fa-star"];
+                let watermarkHTML = '<div class="absolute inset-0 pointer-events-none opacity-[0.03] flex flex-wrap justify-around items-center p-8 z-0">';
+                for(let w = 0; w < 16; w++) {
+                    const iconClass = activeWatermarks[w % activeWatermarks.length];
+                    watermarkHTML += `<i class="fa-solid ${iconClass} text-8xl transform rotate-[15deg]"></i>`;
+                }
+                watermarkHTML += '</div>';
+
+                // Trata a Comissão Técnica separada por causa da estrutura de 12 espaços (1 Diretor + 11 Gerentes)
+                if (index === 0) {
+                    sectionDiv.innerHTML = watermarkHTML + `
+                        <div class="relative z-10 flex justify-between items-center mb-6 border-b-4 border-brazil-yellow pb-3">
+                            <div>
+                                <span class="text-[10px] font-black tracking-widest text-brazil-green uppercase block">Copa Leroy Merlin 2026</span>
+                                <h2 class="text-3xl font-black font-sport uppercase italic text-brazil-green leading-none">${name}</h2>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <span class="text-slate-400 font-bold text-xs uppercase tracking-wider">Pág. ${String(index + 1).padStart(2, '0')}</span>
+                                <div class="w-12 h-12 bg-leroy flex items-center justify-center rounded-xl shadow border border-emerald-700">
+                                    <span class="text-white font-black text-xs">LM</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-4 gap-6 items-start">
+                            
+                            <!-- DIRETOR DE LOJA -->
+                            <div class="lg:col-span-1 flex flex-col items-center bg-yellow-50 border-4 border-brazil-gold rounded-2xl p-4 shadow-md">
+                                <span class="text-xs font-black uppercase text-amber-800 mb-3 tracking-widest flex items-center gap-1.5">
+                                    <i class="fa-solid fa-crown text-brazil-yellow"></i> DIRETOR DE LOJA
+                                </span>
+                                <div id="s-${index}-diretor" onclick="openCreatorWithSlot(${index}, 'diretor')" class="sticker-slot slot-regular rounded-xl border-2 border-dashed border-brazil-yellow bg-amber-100/40 flex items-center justify-center relative overflow-hidden cursor-pointer">
+                                    <div class="text-center opacity-70 pointer-events-none p-2">
+                                        <i class="fa-solid fa-user-tie text-4xl text-amber-600 mb-1"></i>
+                                        <p class="text-[8px] font-black uppercase tracking-wider text-amber-950">Líder Máster Rio Barra</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- GERENTES (11 SLOTS DE COMISSÃO) -->
+                            <div class="lg:col-span-3 bg-slate-50/50 border border-slate-200 rounded-2xl p-4">
+                                <span class="text-xs font-black uppercase text-emerald-800 mb-3 tracking-widest block flex items-center gap-1.5">
+                                    <i class="fa-solid fa-user-group text-emerald-600"></i> QUADRO DE GERENTES
+                                </span>
+                                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 justify-items-center" id="slots-players-${index}">
+                                    ${generateComissaoSlots(index)}
+                                </div>
+                            </div>
+
+                        </div>
+                    `;
+                } else {
+                    // Outras páginas do álbum (Técnico + 8 Jogadores para maior espaço!)
+                    sectionDiv.innerHTML = watermarkHTML + `
+                        <div class="relative z-10 flex justify-between items-center mb-6 border-b-4 border-brazil-yellow pb-3">
+                            <div>
+                                <span class="text-[10px] font-black tracking-widest text-brazil-green uppercase block">Copa Leroy Merlin 2026</span>
+                                <h2 class="text-3xl font-black font-sport uppercase italic text-brazil-green leading-none">${name}</h2>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <span class="text-slate-400 font-bold text-xs uppercase tracking-wider">Pág. ${String(index + 1).padStart(2, '0')}</span>
+                                <div class="w-12 h-12 bg-leroy flex items-center justify-center rounded-xl shadow border border-emerald-700">
+                                    <span class="text-white font-black text-xs">LM</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-4 gap-6 items-start">
+                            
+                            <!-- Técnico / Líder de Seção -->
+                            <div class="lg:col-span-1 flex flex-col items-center bg-amber-50/80 border-2 border-brazil-yellow rounded-2xl p-4 shadow-sm">
+                                <span class="text-xs font-black uppercase text-amber-700 mb-3 tracking-widest flex items-center gap-1.5">
+                                    <i class="fa-solid fa-user-tie text-brazil-yellow"></i> TÉCNICO
+                                </span>
+                                <div id="s-${index}-t" onclick="openCreatorWithSlot(${index}, 't')" class="sticker-slot slot-regular rounded-xl border-2 border-dashed border-amber-300 bg-amber-100/50 flex items-center justify-center relative overflow-hidden cursor-pointer">
+                                    <div class="text-center opacity-45 pointer-events-none p-2">
+                                        <i class="fa-solid fa-chalkboard-user text-3xl text-amber-600 mb-1"></i>
+                                        <p class="text-[8px] font-black uppercase tracking-wider text-amber-900">Gerente/Supervisor</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 8 Jogadores da Seção (Grid de 4 colunas expansivo!) -->
+                            <div class="lg:col-span-3 bg-slate-50/50 border border-slate-200 rounded-2xl p-4">
+                                <span class="text-xs font-black uppercase text-emerald-800 mb-3 tracking-widest block flex items-center gap-1.5">
+                                    <i class="fa-solid fa-users text-emerald-600"></i> ELENCO CONVOCADO
+                                </span>
+                                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 justify-items-center" id="slots-players-${index}">
+                                    ${generatePlayerSlots(index)}
+                                </div>
+                            </div>
+
+                        </div>
+                    `;
+                }
+                container.appendChild(sectionDiv);
+            });
+            updateSlotOptions();
+            renderStickers();
+            updateTotalStats();
+        }
+
+        function generateComissaoSlots(sectionId) {
+            let html = '';
+            for(let i=0; i<11; i++) {
+                const id = `s-${sectionId}-g-${i}`;
+                html += `
+                    <div id="${id}" onclick="openCreatorWithSlot(${sectionId}, 'g-${i}')" class="sticker-slot slot-small rounded-xl border-2 border-dashed border-slate-300 bg-slate-100 flex items-center justify-center relative overflow-hidden cursor-pointer">
+                        <div class="text-center opacity-40 pointer-events-none p-1">
+                            <i class="fa-solid fa-star-of-life text-xl text-slate-500 mb-1"></i>
+                            <p class="text-[7px] font-black uppercase tracking-wider text-slate-700">Gerente ${i+1}</p>
+                        </div>
+                    </div>
+                `;
+            }
+            return html;
+        }
+
+        function generatePlayerSlots(sectionId) {
+            let html = '';
+            for(let i=0; i<8; i++) {
+                const id = `s-${sectionId}-p-${i}`;
+                html += `
+                    <div id="${id}" onclick="openCreatorWithSlot(${sectionId}, 'p-${i}')" class="sticker-slot slot-regular rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 flex items-center justify-center relative overflow-hidden cursor-pointer">
+                        <div class="text-center opacity-40 pointer-events-none p-2">
+                            <i class="fa-solid fa-user text-2xl text-slate-500 mb-1"></i>
+                            <p class="text-[8px] font-black uppercase tracking-wider text-slate-700">Jogador 0${i+1}</p>
+                        </div>
+                    </div>
+                `;
+            }
+            return html;
+        }
+
+        const photoInput = document.getElementById('inputPhoto');
+        const previewImg = document.getElementById('previewImg');
+        const zoomInput = document.getElementById('zoom');
+        const posXInput = document.getElementById('posX');
+        const posYInput = document.getElementById('posY');
+
+        function updatePreview() {
+            previewImg.style.transform = `scale(${zoomInput.value}) translate(${posXInput.value}px, ${posYInput.value}px)`;
+            
+            document.getElementById('cardName').innerText = document.getElementById('inputName').value.toUpperCase();
+            
+            const selectedSectionIndex = document.getElementById('inputSection').value;
+            document.getElementById('cardSectionName').innerText = SECTIONS[selectedSectionIndex].toUpperCase();
+        }
+
+        photoInput.onchange = e => {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = event => {
+                    previewImg.src = event.target.result;
+                    updatePreview();
+                };
+                reader.readAsDataURL(file);
+            }
+        };
+
+        function updateSlotOptions() {
+            const sectionIdx = parseInt(document.getElementById('inputSection').value || 0);
+            const slotSelect = document.getElementById('inputSlotType');
+            slotSelect.innerHTML = '';
+
+            if (sectionIdx === 0) {
+                // Opções específicas para Comissão Técnica
+                const dOpt = document.createElement('option');
+                dOpt.value = 'diretor';
+                dOpt.textContent = 'Diretor de Loja';
+                slotSelect.appendChild(dOpt);
+
+                for (let i = 0; i < 11; i++) {
+                    const gOpt = document.createElement('option');
+                    gOpt.value = `g-${i}`;
+                    gOpt.textContent = `Gerente ${i + 1}`;
+                    slotSelect.appendChild(gOpt);
+                }
+            } else {
+                // Opções para as outras seções normais (técnico + 8 jogadores)
+                const tOpt = document.createElement('option');
+                tOpt.value = 't';
+                tOpt.textContent = 'Técnico (Gerente/Supervisor)';
+                slotSelect.appendChild(tOpt);
+
+                for (let i = 0; i < 8; i++) {
+                    const pOpt = document.createElement('option');
+                    pOpt.value = `p-${i}`;
+                    pOpt.textContent = `Jogador ${i + 1}`;
+                    slotSelect.appendChild(pOpt);
+                }
+            }
+            updatePreview();
+        }
+
+        // Atribui ouvintes de atualização de formulário
+        [
+            zoomInput, posXInput, posYInput, 
+            document.getElementById('inputName'), 
+            document.getElementById('inputSlotType'),
+            document.getElementById('inputSection')
+        ].forEach(el => {
+            if (el) el.oninput = updatePreview;
+        });
+
+        function openCreator() {
+            if (isReadOnly) {
+                showToast("Para fazer alterações, acesse o painel administrativo.");
+                return;
+            }
+            document.getElementById('tab-creator').classList.remove('hidden');
+            updatePreview();
+        }
+
+        function closeCreator() {
+            document.getElementById('tab-creator').classList.add('hidden');
+        }
+
+        function openCreatorWithSlot(sectionId, slotType) {
+            if (isReadOnly) {
+                showToast("Visualização Ativa. Edições e Convocações desabilitadas!");
+                return;
+            }
+            document.getElementById('inputSection').value = sectionId;
+            updateSlotOptions();
+            document.getElementById('inputSlotType').value = slotType;
+            openCreator();
+        }
+
+        function pasteToAlbum() {
+            const sectionId = document.getElementById('inputSection').value;
+            const slotType = document.getElementById('inputSlotType').value;
+            const slotId = `s-${sectionId}-${slotType}`;
+            
+            // html2canvas captura apenas o stickerPreview sem sombras ou efeitos indesejados nas bordas
+            html2canvas(document.getElementById('stickerPreview'), { 
+                scale: 2, 
+                backgroundColor: null,
+                logging: false,
+                useCORS: true
+            }).then(canvas => {
+                savedStickers[slotId] = canvas.toDataURL();
+                localStorage.setItem('leroyStickers2026', JSON.stringify(savedStickers));
+                renderStickers();
+                updateTotalStats();
+                closeCreator();
+                showToast("Figurinha colada com sucesso!");
+            });
+        }
+
+        function renderStickers() {
+            Object.keys(savedStickers).forEach(slotId => {
+                const slot = document.getElementById(slotId);
+                if(slot) {
+                    // Sem moldura dupla: O slot agora perde as bordas extras e as bordas tracejadas originais.
+                    // O card se encaixa milimetricamente em todo o espaço de ponta a ponta.
+                    slot.innerHTML = `<img src="${savedStickers[slotId]}" class="w-full h-full object-cover rounded-xl">`;
+                    
+                    let baseClass = "sticker-slot shadow-md relative overflow-hidden cursor-pointer border-0 p-0 rounded-xl";
+                    if (slotId.includes('-g-')) {
+                        slot.className = baseClass + " slot-small";
+                    } else {
+                        slot.className = baseClass + " slot-regular";
+                    }
+                    
+                    // Adiciona botão de remover se não for modo leitura
+                    if (!isReadOnly) {
+                        const delBtn = document.createElement('button');
+                        delBtn.className = "no-print absolute top-1 right-1 bg-red-600 hover:bg-red-700 text-white w-6 h-6 rounded-full text-[10px] font-bold flex items-center justify-center shadow z-30 transition-transform hover:scale-110";
+                        delBtn.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+                        delBtn.onclick = (e) => {
+                            e.stopPropagation();
+                            delete savedStickers[slotId];
+                            localStorage.setItem('leroyStickers2026', JSON.stringify(savedStickers));
+                            init(); // Recarrega o layout original
+                            showToast("Figurinha removida!");
+                        };
+                        slot.appendChild(delBtn);
+                    }
+                }
+            });
+        }
+
+        function updateTotalStats() {
+            // Comissão técnica (12) + 19 Seções com 9 vagas cada (171) = 183 slots totais
+            const totalSlotsCount = 12 + (19 * 9); 
+            const pastedCount = Object.keys(savedStickers).length;
+            document.getElementById('pastedCount').innerText = `${pastedCount}/${totalSlotsCount}`;
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').innerText = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        function triggerResetModal() {
+            document.getElementById('confirmModal').classList.remove('hidden');
+        }
+
+        function closeResetModal() {
+            document.getElementById('confirmModal').classList.add('hidden');
+        }
+
+        function confirmResetAll() {
+            savedStickers = {};
+            localStorage.removeItem('leroyStickers2026');
+            closeResetModal();
+            init();
+            showToast("Álbum resetado com sucesso!");
+        }
+
+        function copyShareLink() {
+            const shareUrl = window.location.origin + window.location.pathname + '?mode=view';
+            const tempInput = document.createElement('input');
+            tempInput.value = shareUrl;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast("Link de visualização oficial copiado com sucesso! 🔗");
+        }
+
+        function exportBackup() {
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(savedStickers));
+            const downloadAnchor = document.createElement('a');
+            downloadAnchor.setAttribute("href", dataStr);
+            downloadAnchor.setAttribute("download", "copa_leroy_2026_backup.json");
+            document.body.appendChild(downloadAnchor);
+            downloadAnchor.click();
+            downloadAnchor.remove();
+            showToast("Dados do álbum exportados com sucesso!");
+        }
+
+        function triggerImport() {
+            document.getElementById('importFileInput').click();
+        }
+
+        function importBackup(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    if (typeof parsed === 'object') {
+                        savedStickers = parsed;
+                        localStorage.setItem('leroyStickers2026', JSON.stringify(savedStickers));
+                        init();
+                        showToast("Backup do álbum importado com sucesso! 🎉");
+                    }
+                } catch (err) {
+                    showToast("Erro ao processar arquivo de backup.");
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        // Dispara a inicialização ao carregar a página
+        init();
+    </script>
+</body>
+</html>
